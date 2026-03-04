@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Historique BOA</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand__logo"><img src="/img/BOA.png" alt="Bank Of Africa"></div>
+            <div class="brand__title">Bank Of Africa<br>
+                <span style="font-size:12px;font-weight:400;opacity:.8">Assistance en ligne</span>
+            </div>
+        </div>
+        <nav class="nav">
+            <button class="primary" onclick="location.href='/'">💬 Retour au chat</button>
+            <button onclick="clearHistory()">🗑️ Effacer historique</button>
+        </nav>
+    </aside>
+    <main class="main">
+        <section>
+            <h2>📜 Historique des conversations</h2>
+            <p>Journal des questions, réponses et score de confiance</p>
+            <div class="table-wrapper" style="max-height:500px;overflow-y:auto;">
+                <table id="t">
+                    <thead>
+                    <tr><th>Date</th><th>Question</th><th>Réponse</th><th>Confiance</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    async function loadHistory() {
+      const r = await fetch("/api/admin/history");
+      const data = await r.json();
+
+      const tbody = document.querySelector("#t tbody");
+      tbody.innerHTML = "";
+      let rows = "";
+      data.forEach(h => {
+        rows += `<tr>
+          <td>${h.timestamp}</td>
+          <td>${h.question}</td>
+          <td>${h.answer}</td>
+          <td>${(h.confidence * 100).toFixed(1)}%</td>
+        </tr>`;
+      });
+      tbody.innerHTML = rows;
+    }
+
+    async function clearHistory() {
+      await fetch("/api/admin/history", { method: "DELETE" });
+      loadHistory();
+    }
+
+    loadHistory();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Assistant BOA</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand__logo">
+                <img src="img/BOA.png" alt="Bank Of Africa">
+            </div>
+            <div class="brand__title">
+                Bank Of Africa<br>
+                <span class="brand__sub">Assistance en ligne</span>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <button class="primary" onclick="newChat()">🆕 Nouvelle conversation</button>
+            <button onclick="location.href='history.html'">📜 Historique des échanges</button>
+        </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+        <section class="chat">
+
+            <header class="chat__header">
+                <div>
+                    <div class="chat__title">Assistant BOA</div>
+                    <div class="chat__status">
+                        <span class="dot"></span>
+                        En ligne · Réponses instantanées
+                    </div>
+                </div>
+                <span class="badge">Version PFE Java + RPA</span>
+            </header>
+
+            <div class="chat__body">
+                <div class="welcome">
+                    <h1>Bienvenue sur le service d’assistance BOA</h1>
+                    <p>Posez votre question en langage naturel. Je vous réponds à partir de la FAQ.</p>
+
+                    <div class="chips">
+                        <button class="chip" onclick="prefill('Quels sont les frais de tenue de compte ?')">Frais de tenue</button>
+                        <button class="chip" onclick="prefill('Comment bloquer ma carte bancaire ?')">Bloquer carte</button>
+                        <button class="chip" onclick="prefill('Quels types de crédits proposez-vous ?')">Crédits BOA</button>
+                        <button class="chip" onclick="prefill('Où trouver l’agence la plus proche ?')">Agence proche</button>
+                    </div>
+                </div>
+
+                <div id="chat" class="messages"></div>
+            </div>
+
+            <footer class="composer">
+                <input id="q" placeholder="Posez votre question..." autocomplete="off">
+                <button id="sendBtn" class="btn" onclick="send()">Envoyer</button>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
